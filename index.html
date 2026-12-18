@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>横読みビューア</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICA8cmVjdCB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHJ4PSI1IiBmaWxsPSIjMWExYTJlIi8+CiAgPHJlY3QgeD0iMyIgeT0iNCIgd2lkdGg9IjExIiBoZWlnaHQ9IjE2IiByeD0iMiIgZmlsbD0iI2Y1ZjBlOCIvPgogIDxyZWN0IHg9IjE4IiB5PSI0IiB3aWR0aD0iMTEiIGhlaWdodD0iMTYiIHJ4PSIyIiBmaWxsPSIjZjVmMGU4Ii8+CiAgPHJlY3QgeD0iMTQiIHk9IjQiIHdpZHRoPSI0IiBoZWlnaHQ9IjE2IiByeD0iMSIgZmlsbD0iI2MwMzkyYiIvPgogIDxyZWN0IHg9IjIiIHk9IjI0IiB3aWR0aD0iMjgiIGhlaWdodD0iNiIgcng9IjMiIGZpbGw9IiNjMDM5MmIiLz4KICA8Y2lyY2xlIGN4PSIxNiIgY3k9IjI3IiByPSIyIiBmaWxsPSIjZjVmMGU4Ii8+Cjwvc3ZnPgo=">
+<link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgdmlld0JveD0iMCAwIDE4MCAxODAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPHJlY3Qgd2lkdGg9IjE4MCIgaGVpZ2h0PSIxODAiIHJ4PSI0MCIgZmlsbD0iIzFhMWEyZSIvPgogIDxyZWN0IHg9IjIyIiB5PSIzNCIgd2lkdGg9IjU4IiBoZWlnaHQ9Ijc4IiByeD0iNSIgZmlsbD0iI2Y1ZjBlOCIvPgogIDxyZWN0IHg9IjEwMCIgeT0iMzQiIHdpZHRoPSI1OCIgaGVpZ2h0PSI3OCIgcng9IjUiIGZpbGw9IiNmNWYwZTgiLz4KICA8cmVjdCB4PSI4MiIgeT0iMzAiIHdpZHRoPSIxNiIgaGVpZ2h0PSI4NiIgcng9IjQiIGZpbGw9IiNjMDM5MmIiLz4KICA8IS0tIExpbmVzIGxlZnQgLS0+CiAgPHJlY3QgeD0iMzAiIHk9IjQ2IiB3aWR0aD0iMzgiIGhlaWdodD0iNSIgcng9IjIiIGZpbGw9IiMxYTFhMmUiIG9wYWNpdHk9IjAuMiIvPgogIDxyZWN0IHg9IjMwIiB5PSI1NiIgd2lkdGg9IjMwIiBoZWlnaHQ9IjQiIHJ4PSIyIiBmaWxsPSIjMWExYTJlIiBvcGFjaXR5PSIwLjEzIi8+CiAgPHJlY3QgeD0iMzAiIHk9IjY1IiB3aWR0aD0iMzQiIGhlaWdodD0iNCIgcng9IjIiIGZpbGw9IiMxYTFhMmUiIG9wYWNpdHk9IjAuMTMiLz4KICA8cmVjdCB4PSIzMCIgeT0iNzQiIHdpZHRoPSIyNiIgaGVpZ2h0PSI0IiByeD0iMiIgZmlsbD0iIzFhMWEyZSIgb3BhY2l0eT0iMC4xMyIvPgogIDxyZWN0IHg9IjMwIiB5PSI4MyIgd2lkdGg9IjMyIiBoZWlnaHQ9IjQiIHJ4PSIyIiBmaWxsPSIjMWExYTJlIiBvcGFjaXR5PSIwLjEzIi8+CiAgPHJlY3QgeD0iMzAiIHk9IjkyIiB3aWR0aD0iMjgiIGhlaWdodD0iNCIgcng9IjIiIGZpbGw9IiMxYTFhMmUiIG9wYWNpdHk9IjAuMTMiLz4KICA8IS0tIExpbmVzIHJpZ2h0IC0tPgogIDxyZWN0IHg9IjEwOCIgeT0iNDYiIHdpZHRoPSIzOCIgaGVpZ2h0PSI1IiByeD0iMiIgZmlsbD0iIzFhMWEyZSIgb3BhY2l0eT0iMC4yIi8+CiAgPHJlY3QgeD0iMTA4IiB5PSI1NiIgd2lkdGg9IjMwIiBoZWlnaHQ9IjQiIHJ4PSIyIiBmaWxsPSIjMWExYTJlIiBvcGFjaXR5PSIwLjEzIi8+CiAgPHJlY3QgeD0iMTA4IiB5PSI2NSIgd2lkdGg9IjM0IiBoZWlnaHQ9IjQiIHJ4PSIyIiBmaWxsPSIjMWExYTJlIiBvcGFjaXR5PSIwLjEzIi8+CiAgPHJlY3QgeD0iMTA4IiB5PSI3NCIgd2lkdGg9IjI2IiBoZWlnaHQ9IjQiIHJ4PSIyIiBmaWxsPSIjMWExYTJlIiBvcGFjaXR5PSIwLjEzIi8+CiAgPHJlY3QgeD0iMTA4IiB5PSI4MyIgd2lkdGg9IjMyIiBoZWlnaHQ9IjQiIHJ4PSIyIiBmaWxsPSIjMWExYTJlIiBvcGFjaXR5PSIwLjEzIi8+CiAgPHJlY3QgeD0iMTA4IiB5PSI5MiIgd2lkdGg9IjI4IiBoZWlnaHQ9IjQiIHJ4PSIyIiBmaWxsPSIjMWExYTJlIiBvcGFjaXR5PSIwLjEzIi8+CiAgPCEtLSBOYXYgYmFyIC0tPgogIDxyZWN0IHg9IjE2IiB5PSIxMzAiIHdpZHRoPSIxNDgiIGhlaWdodD0iMzIiIHJ4PSIxMCIgZmlsbD0iI2MwMzkyYiIvPgogIDxyZWN0IHg9IjI4IiB5PSIxNDIiIHdpZHRoPSI1MCIgaGVpZ2h0PSI2IiByeD0iMyIgZmlsbD0iI2Y1ZjBlOCIgb3BhY2l0eT0iMC4zNSIvPgogIDxyZWN0IHg9IjEwMiIgeT0iMTQyIiB3aWR0aD0iNTAiIGhlaWdodD0iNiIgcng9IjMiIGZpbGw9IiNmNWYwZTgiIG9wYWNpdHk9IjAuMzUiLz4KICA8Y2lyY2xlIGN4PSI5MCIgY3k9IjE0NSIgcj0iOCIgZmlsbD0iI2Y1ZjBlOCIvPgo8L3N2Zz4K">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --paper: #f5f0e8;
+    --accent: #c0392b;
+    --ui-bg: rgba(26,26,46,0.92);
+    --radius: 4px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--ink);
+    color: var(--paper);
+    font-family: 'Hiragino Sans', 'Yu Gothic', sans-serif;
+    height: 100dvh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    touch-action: manipulation;
+  }
+
+  /* fullscreen mode: hide UI bars */
+  body.fullscreen #topbar,
+  body.fullscreen #bottombar {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  body.fullscreen.bars-visible #topbar,
+  body.fullscreen.bars-visible #bottombar {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  /* ── TOP BAR ── */
+  #topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    background: var(--ui-bg);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    gap: 8px;
+    flex-shrink: 0;
+    z-index: 10;
+    transition: opacity 0.3s;
+  }
+
+  #title-label {
+    font-size: 13px;
+    color: #aaa;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .bar-btn {
+    background: none;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--paper);
+    border-radius: var(--radius);
+    padding: 6px 10px;
+    font-size: 12px;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .bar-btn:active { opacity: 0.6; }
+  .bar-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  #zoom-display {
+    font-size: 12px;
+    color: #ccc;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* ── DROP ZONE ── */
+  #drop-zone {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 30px;
+    text-align: center;
+  }
+  .drop-icon { font-size: 64px; opacity: 0.6; }
+  .drop-title { font-size: 22px; font-weight: 700; letter-spacing: -0.5px; }
+  .drop-sub { font-size: 13px; color: #888; line-height: 1.6; max-width: 260px; }
+
+  #file-btn {
+    background: var(--accent);
+    border: none;
+    color: white;
+    border-radius: var(--radius);
+    padding: 14px 32px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  #file-btn:active { opacity: 0.8; }
+  #file-input { display: none; }
+
+  /* ── READER AREA ── */
+  #reader {
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+    display: none;
+    background: #111;
+  }
+
+  #page-strip {
+    display: flex;
+    flex-direction: row;
+    direction: rtl;
+    height: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 6px;
+    padding: 6px;
+    align-items: center;
+  }
+  #page-strip::-webkit-scrollbar { display: none; }
+
+  .page-wrapper {
+    flex-shrink: 0;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    direction: ltr;
+  }
+
+  .page-canvas {
+    display: block;
+    max-height: 100%;
+    border-radius: 2px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.6);
+    background: var(--paper);
+  }
+
+  /* ── BOTTOM BAR ── */
+  #bottombar {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 14px;
+    background: var(--ui-bg);
+    border-top: 1px solid rgba(255,255,255,0.08);
+    flex-shrink: 0;
+    gap: 10px;
+    transition: opacity 0.3s;
+  }
+
+  #page-slider {
+    flex: 1;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 4px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 2px;
+    outline: none;
+    direction: rtl;
+  }
+  #page-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: var(--accent);
+    cursor: pointer;
+  }
+
+  #page-label {
+    font-size: 12px;
+    color: #aaa;
+    white-space: nowrap;
+    flex-shrink: 0;
+    min-width: 56px;
+    text-align: center;
+  }
+
+  .nav-btn {
+    background: none;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: var(--paper);
+    border-radius: var(--radius);
+    width: 36px; height: 36px;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .nav-btn:active { opacity: 0.5; }
+
+  /* ── LOADING ── */
+  #loading {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    flex: 1;
+    color: #aaa;
+    font-size: 14px;
+  }
+  .spinner {
+    width: 40px; height: 40px;
+    border: 3px solid rgba(255,255,255,0.15);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  #progress-text { font-size: 13px; color: #777; }
+
+  /* ── ZOOM controls ── */
+  #zoom-controls { display: flex; gap: 4px; flex-shrink: 0; }
+
+  /* ── tap zones ── */
+  #tap-left, #tap-right {
+    position: absolute;
+    top: 0; width: 30%; height: 100%;
+    z-index: 5; cursor: pointer;
+  }
+  #tap-right { right: 0; }
+  #tap-left  { left: 0; }
+
+  /* ── TOAST ── */
+  #toast {
+    position: fixed;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%) translateY(10px);
+    background: rgba(0,0,0,0.82);
+    color: #fff;
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-size: 13px;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.25s, transform 0.25s;
+    pointer-events: none;
+    z-index: 100;
+  }
+  #toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* ── RESUME BANNER ── */
+  #resume-banner {
+    display: none;
+    position: fixed;
+    bottom: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--accent);
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    z-index: 50;
+    gap: 12px;
+    align-items: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    white-space: nowrap;
+  }
+  #resume-banner button {
+    background: rgba(255,255,255,0.25);
+    border: none;
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  #resume-banner button:active { opacity: 0.7; }
+  #resume-dismiss { background: transparent !important; opacity: 0.7; }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div id="topbar">
+  <button class="bar-btn" id="open-btn">📂 開く</button>
+  <span id="title-label">ファイル未選択</span>
+  <div id="zoom-controls">
+    <button class="bar-btn" id="zoom-out">－</button>
+    <span id="zoom-display">100%</span>
+    <button class="bar-btn" id="zoom-in">＋</button>
+  </div>
+  <button class="bar-btn" id="fullscreen-btn" title="フルスクリーン">⛶</button>
+</div>
+
+<!-- DROP ZONE -->
+<div id="drop-zone">
+  <div class="drop-icon">📖</div>
+  <div class="drop-title">横読みビューア</div>
+  <div class="drop-sub">PDFをタップして読み込んでください。<br>右→左の漫画スタイルで表示します。</div>
+  <button id="file-btn">PDFを選択</button>
+  <input type="file" id="file-input" accept="application/pdf">
+</div>
+
+<!-- LOADING -->
+<div id="loading">
+  <div class="spinner"></div>
+  <div>ページを読み込み中…</div>
+  <div id="progress-text"></div>
+</div>
+
+<!-- READER -->
+<div id="reader">
+  <div id="tap-right"></div>
+  <div id="tap-left"></div>
+  <div id="page-strip"></div>
+</div>
+
+<!-- BOTTOM BAR -->
+<div id="bottombar">
+  <button class="nav-btn" id="nav-prev">›</button>
+  <input type="range" id="page-slider" min="1" value="1">
+  <span id="page-label">1 / 1</span>
+  <button class="nav-btn" id="nav-next">‹</button>
+</div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<!-- RESUME BANNER -->
+<div id="resume-banner">
+  <span id="resume-text"></span>
+  <button id="resume-go">ここから続きを読む</button>
+  <button id="resume-dismiss">✕</button>
+</div>
+
+<script>
+  pdfjsLib.GlobalWorkerOptions.workerSrc =
+    'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+  // ── STATE ──
+  let pdfDoc = null;
+  let totalPages = 0;
+  let currentPage = 1;
+  let zoomLevel = 1.0;
+  let renderedPages = new Set();
+  let pageCanvases = {};
+  let currentFileName = '';
+  let isFullscreen = false;
+  let barsAutoHideTimer = null;
+
+  const strip       = document.getElementById('page-strip');
+  const reader      = document.getElementById('reader');
+  const loading     = document.getElementById('loading');
+  const dropZone    = document.getElementById('drop-zone');
+  const bottombar   = document.getElementById('bottombar');
+  const slider      = document.getElementById('page-slider');
+  const pageLabel   = document.getElementById('page-label');
+  const zoomDisp    = document.getElementById('zoom-display');
+  const titleLabel  = document.getElementById('title-label');
+  const progressTxt = document.getElementById('progress-text');
+  const toast       = document.getElementById('toast');
+  const resumeBanner= document.getElementById('resume-banner');
+
+  // ── FILE OPEN ──
+  document.getElementById('file-btn').addEventListener('click', () =>
+    document.getElementById('file-input').click());
+  document.getElementById('open-btn').addEventListener('click', () =>
+    document.getElementById('file-input').click());
+
+  document.getElementById('file-input').addEventListener('change', e => {
+    const file = e.target.files[0];
+    if (file) loadPDF(file);
+    e.target.value = '';
+  });
+
+  async function loadPDF(file) {
+    showLoading();
+    currentFileName = file.name;
+    titleLabel.textContent = file.name.length > 18
+      ? file.name.slice(0, 15) + '…' : file.name;
+
+    const arrayBuffer = await file.arrayBuffer();
+    pdfDoc = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+    totalPages = pdfDoc.numPages;
+
+    strip.innerHTML = '';
+    renderedPages.clear();
+    pageCanvases = {};
+    currentPage = 1;
+
+    slider.min   = 1;
+    slider.max   = totalPages;
+    slider.value = 1;
+
+    for (let i = 1; i <= totalPages; i++) {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'page-wrapper';
+      wrapper.id = `pw-${i}`;
+      strip.appendChild(wrapper);
+    }
+
+    showReader();
+    await renderRange(1, Math.min(3, totalPages));
+    scrollToPage(1, false);
+    updateUI();
+
+    // Check saved position
+    checkResume(file.name);
+  }
+
+  async function renderRange(from, to) {
+    for (let i = from; i <= to; i++) {
+      if (!renderedPages.has(i)) await renderPage(i);
+    }
+  }
+
+  async function renderPage(pageNum) {
+    if (renderedPages.has(pageNum)) return;
+    renderedPages.add(pageNum);
+
+    const page    = await pdfDoc.getPage(pageNum);
+    const readerH = reader.clientHeight - 20;
+    const baseVP  = page.getViewport({ scale: 1 });
+    const fitScale= (readerH / baseVP.height) * zoomLevel;
+    const viewport= page.getViewport({ scale: fitScale });
+
+    const canvas = document.createElement('canvas');
+    canvas.className = 'page-canvas';
+    canvas.width  = viewport.width;
+    canvas.height = viewport.height;
+    canvas.style.maxHeight = readerH + 'px';
+
+    await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+
+    const wrapper = document.getElementById(`pw-${pageNum}`);
+    if (wrapper) { wrapper.innerHTML = ''; wrapper.appendChild(canvas); }
+    pageCanvases[pageNum] = canvas;
+    progressTxt.textContent = `${pageNum} / ${totalPages} ページ`;
+  }
+
+  // ── NAVIGATION ──
+  function scrollToPage(pageNum, smooth = true) {
+    const wrapper = document.getElementById(`pw-${pageNum}`);
+    if (!wrapper) return;
+    wrapper.scrollIntoView({ behavior: smooth ? 'smooth' : 'instant', inline: 'start', block: 'nearest' });
+  }
+
+  function goToPage(n, smooth = true) {
+    n = Math.max(1, Math.min(totalPages, n));
+    currentPage = n;
+    scrollToPage(n, smooth);
+    updateUI();
+    saveProgress();
+    renderRange(Math.max(1, n-1), Math.min(totalPages, n+2));
+  }
+
+  document.getElementById('nav-prev').addEventListener('click', () => goToPage(currentPage - 1));
+  document.getElementById('nav-next').addEventListener('click', () => goToPage(currentPage + 1));
+  slider.addEventListener('input', () => goToPage(parseInt(slider.value)));
+
+  document.getElementById('tap-right').addEventListener('click', () => {
+    if (isFullscreen) showBarsTemporarily();
+    goToPage(currentPage - 1);
+  });
+  document.getElementById('tap-left').addEventListener('click', () => {
+    if (isFullscreen) showBarsTemporarily();
+    goToPage(currentPage + 1);
+  });
+
+  // Scroll → update page
+  let scrollTimer;
+  strip.addEventListener('scroll', () => {
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(detectCurrentPage, 80);
+  });
+
+  function detectCurrentPage() {
+    if (!pdfDoc) return;
+    const stripRect = strip.getBoundingClientRect();
+    const centerX   = stripRect.left + stripRect.width / 2;
+    let closest = currentPage, minDist = Infinity;
+    for (let i = 1; i <= totalPages; i++) {
+      const w = document.getElementById(`pw-${i}`);
+      if (!w) continue;
+      const r = w.getBoundingClientRect();
+      const dist = Math.abs(r.left + r.width / 2 - centerX);
+      if (dist < minDist) { minDist = dist; closest = i; }
+    }
+    if (closest !== currentPage) {
+      currentPage = closest;
+      updateUI();
+      saveProgress();
+      renderRange(Math.max(1, closest-1), Math.min(totalPages, closest+2));
+    }
+  }
+
+  // ── ZOOM ──
+  document.getElementById('zoom-in').addEventListener('click',  () => setZoom(zoomLevel + 0.15));
+  document.getElementById('zoom-out').addEventListener('click', () => setZoom(zoomLevel - 0.15));
+
+  async function setZoom(z) {
+    zoomLevel = Math.max(0.5, Math.min(3.0, z));
+    zoomDisp.textContent = Math.round(zoomLevel * 100) + '%';
+    renderedPages.clear();
+    pageCanvases = {};
+    strip.querySelectorAll('.page-wrapper').forEach(w => w.innerHTML = '');
+    await renderRange(Math.max(1, currentPage-1), Math.min(totalPages, currentPage+2));
+    scrollToPage(currentPage, false);
+  }
+
+  // ── PINCH ZOOM ──
+  let pinchDist0 = null, zoom0 = 1;
+  reader.addEventListener('touchstart', e => {
+    if (e.touches.length === 2) {
+      pinchDist0 = Math.hypot(
+        e.touches[0].clientX - e.touches[1].clientX,
+        e.touches[0].clientY - e.touches[1].clientY
+      );
+      zoom0 = zoomLevel;
+    }
+  }, { passive: true });
+
+  reader.addEventListener('touchmove', e => {
+    if (e.touches.length === 2 && pinchDist0) {
+      const d = Math.hypot(
+        e.touches[0].clientX - e.touches[1].clientX,
+        e.touches[0].clientY - e.touches[1].clientY
+      );
+      zoomDisp.textContent = Math.round(zoom0 * (d / pinchDist0) * 100) + '%';
+    }
+  }, { passive: true });
+
+  reader.addEventListener('touchend', async e => {
+    if (pinchDist0 !== null && e.touches.length < 2) {
+      const finalZoom = parseFloat(zoomDisp.textContent) / 100;
+      pinchDist0 = null;
+      await setZoom(finalZoom);
+    }
+  }, { passive: true });
+
+  // ── FULLSCREEN ──
+  const fsBtn = document.getElementById('fullscreen-btn');
+
+  fsBtn.addEventListener('click', toggleFullscreen);
+
+  function toggleFullscreen() {
+    if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+      const el = document.documentElement;
+      const req = el.requestFullscreen || el.webkitRequestFullscreen;
+      if (req) {
+        // ネイティブAPIが使える環境（Android Chrome・デスクトップ）
+        req.call(el).then(() => {
+          enterSimulatedFullscreen();
+        }).catch(() => {
+          // 失敗した場合はシミュレートで代用（iOSなど）
+          enterSimulatedFullscreen();
+        });
+      } else {
+        // APIが存在しない場合もシミュレートで対応
+        enterSimulatedFullscreen();
+      }
+    } else {
+      const exit = document.exitFullscreen || document.webkitExitFullscreen;
+      if (exit) {
+        exit.call(document).catch(() => {});
+      }
+      exitSimulatedFullscreen();
+    }
+  }
+
+  function enterSimulatedFullscreen() {
+    isFullscreen = true;
+    document.body.classList.add('fullscreen');
+    fsBtn.textContent = '⊡';
+    fsBtn.classList.add('active');
+    showToast('フルスクリーン — 中央タップでメニュー表示');
+    startAutoHide();
+  }
+
+  function exitSimulatedFullscreen() {
+    isFullscreen = false;
+    document.body.classList.remove('fullscreen', 'bars-visible');
+    fsBtn.textContent = '⛶';
+    fsBtn.classList.remove('active');
+    clearTimeout(barsAutoHideTimer);
+    showToast('通常表示に戻りました');
+  }
+
+  // Native fullscreen change event
+  document.addEventListener('fullscreenchange', () => {
+    if (!document.fullscreenElement) exitSimulatedFullscreen();
+  });
+  document.addEventListener('webkitfullscreenchange', () => {
+    if (!document.webkitFullscreenElement) exitSimulatedFullscreen();
+  });
+
+  // Center tap in fullscreen → toggle bars
+  const tapCenter = document.createElement('div');
+  tapCenter.style.cssText = 'position:absolute;top:0;left:30%;width:40%;height:100%;z-index:6;cursor:pointer;';
+  tapCenter.addEventListener('click', () => {
+    if (!isFullscreen) return;
+    if (document.body.classList.contains('bars-visible')) {
+      document.body.classList.remove('bars-visible');
+    } else {
+      showBarsTemporarily();
+    }
+  });
+  reader.appendChild(tapCenter);
+
+  function showBarsTemporarily() {
+    if (!isFullscreen) return;
+    document.body.classList.add('bars-visible');
+    clearTimeout(barsAutoHideTimer);
+    startAutoHide();
+  }
+
+  function startAutoHide() {
+    barsAutoHideTimer = setTimeout(() => {
+      document.body.classList.remove('bars-visible');
+    }, 3000);
+  }
+
+  // ── READ PROGRESS (localStorage) ──
+  const STORAGE_PREFIX = 'pdfReader_v1_';
+
+  function storageKey(filename) {
+    // Use filename as key (sanitized)
+    return STORAGE_PREFIX + filename.replace(/[^a-zA-Z0-9_\-\.]/g, '_');
+  }
+
+  function saveProgress() {
+    if (!currentFileName || !pdfDoc) return;
+    try {
+      const data = { page: currentPage, total: totalPages, saved: Date.now() };
+      localStorage.setItem(storageKey(currentFileName), JSON.stringify(data));
+    } catch(e) {}
+  }
+
+  function loadProgress(filename) {
+    try {
+      const raw = localStorage.getItem(storageKey(filename));
+      return raw ? JSON.parse(raw) : null;
+    } catch(e) { return null; }
+  }
+
+  function checkResume(filename) {
+    const saved = loadProgress(filename);
+    if (!saved || saved.page <= 1) return;
+
+    const elapsed = Date.now() - saved.saved;
+    const elapsedStr = elapsed < 60000 ? 'たった今'
+      : elapsed < 3600000 ? `${Math.floor(elapsed/60000)}分前`
+      : elapsed < 86400000 ? `${Math.floor(elapsed/3600000)}時間前`
+      : `${Math.floor(elapsed/86400000)}日前`;
+
+    document.getElementById('resume-text').textContent =
+      `${elapsedStr} — ${saved.page}ページまで読みました`;
+    resumeBanner.style.display = 'flex';
+
+    document.getElementById('resume-go').onclick = () => {
+      resumeBanner.style.display = 'none';
+      goToPage(saved.page, true);
+    };
+    document.getElementById('resume-dismiss').onclick = () => {
+      resumeBanner.style.display = 'none';
+    };
+
+    // Auto-dismiss after 8s
+    setTimeout(() => { resumeBanner.style.display = 'none'; }, 8000);
+  }
+
+  // ── TOAST ──
+  let toastTimer;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+  }
+
+  // ── UI HELPERS ──
+  function updateUI() {
+    pageLabel.textContent = `${currentPage} / ${totalPages}`;
+    slider.value = currentPage;
+  }
+
+  function showLoading() {
+    dropZone.style.display  = 'none';
+    reader.style.display    = 'none';
+    bottombar.style.display = 'none';
+    loading.style.display   = 'flex';
+    progressTxt.textContent = '';
+  }
+
+  function showReader() {
+    loading.style.display   = 'none';
+    reader.style.display    = 'block';
+    bottombar.style.display = 'flex';
+  }
+
+  // ── KEYBOARD ──
+  document.addEventListener('keydown', e => {
+    if (!pdfDoc) return;
+    if (e.key === 'ArrowLeft')  goToPage(currentPage + 1);
+    if (e.key === 'ArrowRight') goToPage(currentPage - 1);
+    if (e.key === '+') setZoom(zoomLevel + 0.15);
+    if (e.key === '-') setZoom(zoomLevel - 0.15);
+    if (e.key === 'f' || e.key === 'F') toggleFullscreen();
+  });
+</script>
+</body>
+</html>

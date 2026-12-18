@@ -1,0 +1,41 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="512" height="512" rx="112" fill="#1a1a2e"/>
+  <!-- Page left -->
+  <rect x="100" y="140" width="134" height="180" rx="8" fill="#f5f0e8"/>
+  <!-- Page right -->
+  <rect x="278" y="140" width="134" height="180" rx="8" fill="#f5f0e8"/>
+  <!-- Shadow pages behind -->
+  <rect x="86" y="152" width="130" height="172" rx="7" fill="#f5f0e8" opacity="0.18"/>
+  <rect x="296" y="152" width="130" height="172" rx="7" fill="#f5f0e8" opacity="0.18"/>
+  <!-- Text lines left page -->
+  <rect x="118" y="162" width="90" height="8" rx="3" fill="#1a1a2e" opacity="0.22"/>
+  <rect x="118" y="178" width="76" height="6" rx="2" fill="#1a1a2e" opacity="0.14"/>
+  <rect x="118" y="192" width="84" height="6" rx="2" fill="#1a1a2e" opacity="0.14"/>
+  <rect x="118" y="206" width="68" height="6" rx="2" fill="#1a1a2e" opacity="0.14"/>
+  <rect x="118" y="220" width="80" height="6" rx="2" fill="#1a1a2e" opacity="0.14"/>
+  <rect x="118" y="234" width="72" height="6" rx="2" fill="#1a1a2e" opacity="0.14"/>
+  <rect x="118" y="248" width="86" height="6" rx="2" fill="#1a1a2e" opacity="0.14"/>
+  <rect x="118" y="262" width="64" height="6" rx="2" fill="#1a1a2e" opacity="0.14"/>
+  <rect x="118" y="276" width="78" height="6" rx="2" fill="#1a1a2e" opacity="0.14"/>
+  <rect x="118" y="290" width="60" height="6" rx="2" fill="#1a1a2e" opacity="0.14"/>
+  <!-- Text lines right page -->
+  <rect x="296" y="162" width="90" height="8" rx="3" fill="#1a1a2e" opacity="0.22"/>
+  <rect x="296" y="178" width="76" height="6" rx="2" fill="#1a1a2e" opacity="0.14"/>
+  <rect x="296" y="192" width="84" height="6" rx="2" fill="#1a1a2e" opacity="0.14"/>
+  <rect x="296" y="206" width="68" height="6" rx="2" fill="#1a1a2e" opacity="0.14"/>
+  <rect x="296" y="220" width="80" height="6" rx="2" fill="#1a1a2e" opacity="0.14"/>
+  <rect x="296" y="234" width="72" height="6" rx="2" fill="#1a1a2e" opacity="0.14"/>
+  <rect x="296" y="248" width="86" height="6" rx="2" fill="#1a1a2e" opacity="0.14"/>
+  <rect x="296" y="262" width="64" height="6" rx="2" fill="#1a1a2e" opacity="0.14"/>
+  <rect x="296" y="276" width="78" height="6" rx="2" fill="#1a1a2e" opacity="0.14"/>
+  <rect x="296" y="290" width="60" height="6" rx="2" fill="#1a1a2e" opacity="0.14"/>
+  <!-- Red center divider -->
+  <rect x="246" y="134" width="20" height="192" rx="4" fill="#c0392b"/>
+  <!-- Bottom nav bar -->
+  <rect x="80" y="360" width="352" height="60" rx="14" fill="#c0392b"/>
+  <!-- Slider -->
+  <rect x="108" y="383" width="120" height="8" rx="4" fill="#f5f0e8" opacity="0.35"/>
+  <rect x="284" y="383" width="120" height="8" rx="4" fill="#f5f0e8" opacity="0.35"/>
+  <circle cx="256" cy="387" r="14" fill="#f5f0e8"/>
+</svg>
